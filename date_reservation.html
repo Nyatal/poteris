@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日程調整・ご相談予約 | PoteRisSupport</title>
+    <style>
+        /* 基本スタイル（index.html 共通） */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+            color: #333;
+            line-height: 1.8;
+            background-color: #fcfdfc;
+        }
+
+        /* ヘッダー / ナビゲーション */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #e8f5e9;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #1b5e20;
+            text-decoration: none;
+            letter-spacing: 0.05em;
+        }
+
+        .logo span {
+            color: #4caf50;
+        }
+
+        .status-tag {
+            font-size: 0.85rem;
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        /* タブナビゲーション */
+        .nav-tabs {
+            background-color: #ffffff;
+            border-bottom: 2px solid #e8f5e9;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+            position: sticky;
+            top: 61px;
+            z-index: 99;
+        }
+
+        .tab-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            list-style: none;
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .tab-item {
+            flex: 1;
+            text-align: center;
+            min-width: 180px;
+        }
+
+        .tab-link {
+            display: block;
+            padding: 14px 16px;
+            text-decoration: none;
+            color: #2e7d32;
+            font-weight: bold;
+            font-size: 0.95rem;
+            border-bottom: 3px solid transparent;
+            transition: all 0.25s ease;
+        }
+
+        .tab-link:hover {
+            background-color: #f1f8e9;
+            color: #1b5e20;
+        }
+
+        .tab-link.active {
+            color: #1b5e20;
+            border-bottom-color: #4caf50;
+            background-color: rgba(232, 245, 233, 0.5);
+        }
+
+        /* サブページ用ヘッダー（ミニヒーロー） */
+        .page-header {
+            background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
+            padding: 55px 20px;
+            text-align: center;
+            border-bottom: 1px solid #c8e6c9;
+        }
+
+        .page-sub {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #2e7d32;
+            letter-spacing: 0.1em;
+            margin-bottom: 6px;
+        }
+
+        .page-header h1 {
+            font-size: 1.9rem;
+            color: #1b5e20;
+            margin-bottom: 14px;
+            line-height: 1.4;
+        }
+
+        .page-header p {
+            max-width: 720px;
+            margin: 0 auto;
+            font-size: 1rem;
+            color: #444;
+        }
+
+        /* メインコンテンツコンテナ */
+        .container {
+            max-width: 900px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.5rem;
+            color: #1b5e20;
+            margin-bottom: 8px;
+        }
+
+        .section-sub {
+            text-align: center;
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 35px;
+        }
+
+        /* ステップカード（流れの案内） */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 22px;
+            margin-bottom: 60px;
+        }
+
+        .step-card {
+            background: #ffffff;
+            padding: 28px 22px;
+            border-radius: 12px;
+            border: 1px solid #e8f5e9;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+        }
+
+        .step-num {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: #2e7d32;
+            background: #e8f5e9;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            letter-spacing: 0.05em;
+        }
+
+        .step-card h3 {
+            font-size: 1.15rem;
+            color: #1b5e20;
+            margin-bottom: 10px;
+        }
+
+        .step-card p {
+            font-size: 0.92rem;
+            color: #555;
+        }
+
+        /* フォーム案内メインボックス */
+        .form-guide-box {
+            background: #ffffff;
+            border: 1px solid #c8e6c9;
+            border-radius: 16px;
+            padding: 40px 35px;
+            box-shadow: 0 8px 25px rgba(46, 125, 50, 0.06);
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .form-guide-box h2 {
+            font-size: 1.45rem;
+            color: #1b5e20;
+            margin-bottom: 15px;
+        }
+
+        .form-guide-box > p {
+            font-size: 0.98rem;
+            color: #444;
+            margin-bottom: 25px;
+        }
+
+        /* 注意事項・入力のポイント枠 */
+        .notes-box {
+            text-align: left;
+            background: rgba(232, 245, 233, 0.45);
+            border-left: 4px solid #4caf50;
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin: 0 auto 30px;
+            max-width: 680px;
+        }
+
+        .notes-title {
+            font-weight: 700;
+            color: #1b5e20;
+            font-size: 0.98rem;
+            margin-bottom: 8px;
+        }
+
+        .notes-list {
+            list-style: none;
+            font-size: 0.92rem;
+            color: #333;
+        }
+
+        .notes-list li {
+            position: relative;
+            padding-left: 1.2em;
+            margin-bottom: 6px;
+        }
+
+        .notes-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .notes-list li::before {
+            content: "・";
+            position: absolute;
+            left: 0;
+            color: #2e7d32;
+            font-weight: bold;
+        }
+
+        /* ボタンスタイル（index.html 共通） */
+        .btn {
+            display: inline-block;
+            background-color: #2e7d32;
+            color: #ffffff;
+            padding: 15px 40px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.05rem;
+            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #1b5e20;
+            box-shadow: 0 6px 18px rgba(46, 125, 50, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-sub-note {
+            display: block;
+            margin-top: 12px;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        /* 戻りリンクエリア */
+        .back-area {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .back-link {
+            color: #2e7d32;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #a5d6a7;
+            padding-bottom: 2px;
+            transition: all 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: #1b5e20;
+            border-bottom-color: #1b5e20;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            font-size: 0.85rem;
+            color: #777;
+            background-color: #ffffff;
+            border-top: 1px solid #f0f0f0;
+            margin-top: 70px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                padding: 12px 20px;
+            }
+            .page-header h1 {
+                font-size: 1.5rem;
+            }
+            .form-guide-box {
+                padding: 30px 20px;
+            }
+            .nav-tabs {
+                top: 53px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ヘッダー -->
+    <header>
+        <a href="index.html" class="logo">PoteRis<span>Support</span></a>
+        <span class="status-tag">準備中（2027年 開業予定）</span>
+    </header>
+
+    <!-- ナビゲーションタブ -->
+    <nav class="nav-tabs">
+        <ul class="tab-container">
+            <li class="tab-item">
+                <a href="data-management.html" class="tab-link">データ管理相談</a>
+            </li>
+            <li class="tab-item">
+                <a href="excel-lesson.html" class="tab-link">Excel相談・レッスン</a>
+            </li>
+            <li class="tab-item">
+                <a href="automation-powershell.html" class="tab-link">自動化・プログラム作成(PowerShell)</a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- ページタイトルヘッダー -->
+    <section class="page-header">
+        <div class="page-sub">SCHEDULE &amp; RESERVATION</div>
+        <h1>ご相談日程の調整・ご予約案内</h1>
+        <p>オンラインでの事前ヒアリングや個別レッスンのご希望日時を、専用フォームより受け付けております。</p>
+    </section>
+
+    <!-- メインコンテンツ -->
+    <main class="container">
+
+        <!-- ご予約の流れ -->
+        <h2 class="section-title">FLOW</h2>
+        <p class="section-sub">日程確定までの流れ</p>
+
+        <div class="steps-grid">
+            <div class="step-card">
+                <span class="step-num">STEP 01</span>
+                <h3>ご希望日時の送信</h3>
+                <p>下のボタンよりGoogleフォームを開き、ご都合の良い候補日を第1〜第3希望までご入力ください。</p>
+            </div>
+            <div class="step-card">
+                <span class="step-num">STEP 02</span>
+                <h3>日程の確認・ご連絡</h3>
+                <p>内容を確認のうえ、通常2〜3営業日以内にご入力いただいたメールアドレス宛へ確定日時をお送りします。</p>
+            </div>
+            <div class="step-card">
+                <span class="step-num">STEP 03</span>
+                <h3>ご相談・ヒアリング当日</h3>
+                <p>確定した日時にオンライン（またはご指定の方法）にて、現状の課題やご希望をお伺いいたします。</p>
+            </div>
+        </div>
+
+        <!-- Googleフォーム誘導ボックス -->
+        <section class="form-guide-box">
+            <h2>日程調整フォームはこちら</h2>
+            <p>以下の専用フォームより、ご希望の日時および簡単なご相談内容をお知らせください。</p>
+
+            <div class="notes-box">
+                <div class="notes-title">ご入力にあたってのご案内</div>
+                <ul class="notes-list">
+                    <li>候補日は<strong>第2・第3希望まで</strong>ご記入いただくと、よりスムーズに調整が可能です。</li>
+                    <li>対応可能時間帯の目安：平日夜間（20:00〜23:00頃）・土日祝日</li>
+                    <li>まだ具体的な内容が固まっていない場合でも、まずは現状のお悩みをお気軽にご記入ください。</li>
+                </ul>
+            </div>
+
+            <!-- ▼ href="" に作成済みの日程調整用GoogleフォームURLを設定してください -->
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLScb4akLp4T6u4-BuOZ1Qx8Ep0Nvjo6vteSANPK_XntJB2OmZw/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="btn">
+                日程調整フォームを開く（Googleフォーム）
+            </a>
+            <span class="btn-sub-note">※外部サイト（Googleフォーム）が別タブで開きます</span>
+        </section>
+
+        <!-- トップページへ戻る -->
+        <div class="back-area">
+            <a href="index.html" class="back-link">&larr; トップページへ戻る</a>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 PoteRisSupport. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
